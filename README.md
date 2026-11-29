@@ -2,7 +2,7 @@
 
 **Technologies for Fast and Efficient Retrieval and Analysis of Multiple Scientific and Technical Documents**
 
-Joint research by **KAIST DM Lab**, **KAIST DISL Lab**, and **KISTI** (Korea Institute of Science and Technology Information).
+Joint research by **KAIST DM Lab**, **KAIST DIS Lab**, and **KISTI** (Korea Institute of Science and Technology Information).
 
 ## Research Overview
 

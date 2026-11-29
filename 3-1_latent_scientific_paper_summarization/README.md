@@ -3,6 +3,11 @@
 각 문헌을 문단 단위로 나눠 잠재 표현으로 압축하고, 생성 모델이 여러 문헌의 잠재 표현을 질의와 함께 읽고 답하도록 학습합니다.
 인코더(Qwen3-Embedding-0.6B)는 부분 단위(문단)마다 잠재 표현을 만들고, 프로젝터가 이를 생성 모델(Qwen3.5-9B)의 입력 공간으로 변환합니다.
 
+<p align="center">
+  <img src="./assets/architecture.png" alt="잠재 표현 기반 과학기술 특화 요약 구조" width="900"><br>
+  <sub>잠재 표현 기반 과학기술 특화 요약 구조 (보고서 그림 9)</sub>
+</p>
+
 | 구성 요소 | 모델 | 학습 범위 |
 |---|---|---|
 | 인코더 | `Qwen/Qwen3-Embedding-0.6B` | 전체 파라미터. 청크 평균 슬롯 입력, 양방향 어텐션 |
@@ -21,6 +26,16 @@
 단일 문단 요약 학습 단계는 문장 단위 원문 복원(문장당 잠재 표현 2개)으로 시작해 문단 단위 학습으로 이어집니다.
 `scripts/train.sh`를 한 번 실행하면 두 단계를 끝까지 이어서 학습합니다.
 손실은 정답 토큰의 교차 엔트로피이며, 지시문과 질문 토큰은 제외합니다. 인코더, 프로젝터, 잠재 표현용 LoRA만 갱신합니다.
+
+<p align="center">
+  <img src="./assets/paragraph_training.png" alt="단일 문단 요약 학습 단계" width="900"><br>
+  <sub>단일 문단 요약 학습 단계: 원문 복원/재진술과 질의응답 (보고서 그림 12)</sub>
+</p>
+
+<p align="center">
+  <img src="./assets/multidoc_training.png" alt="다중 문헌 요약 활용 학습 단계" width="900"><br>
+  <sub>다중 문헌 요약 활용 학습 단계 (보고서 그림 13)</sub>
+</p>
 
 문단 중요도 기반 적응형 배분은 문단마다 1~5점의 중요도를 매기고, 소프트맥스(온도 2)로 문헌당 총 슬롯 수를 나눕니다.
 중요도는 학습 QA의 정답 근거에 가까운 정도로 정하며, 오라클 배분은 다중 문헌 요약 활용 학습 단계부터 적용합니다.
@@ -46,6 +61,15 @@ tests/              # 단위 테스트, smoke/ (전체 경로 스모크 테스�
 ```
 
 ## 실행 방법
+
+```mermaid
+flowchart LR
+  A["데이터 준비<br>scripts/prepare_data.sh<br>pipeline/parse, pipeline/allocate"] --> B["학습 데이터 생성<br>scripts/synthesize.sh<br>pipeline/synthesize"]
+  B --> C["학습<br>scripts/train.sh<br>src/scisum/train"]
+  C --> D["평가<br>scripts/evaluate.sh<br>src/scisum/infer, src/scisum/eval"]
+  A --> E["베이스라인<br>scripts/baselines.sh<br>baselines/"]
+  E --> D
+```
 
 ```bash
 pip install -r requirements.txt

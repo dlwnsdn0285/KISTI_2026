@@ -24,7 +24,7 @@ Joint research by **KAIST DM Lab**, **KAIST DIS Lab**, and **KISTI** (Korea Inst
     <td colspan="3" align="center">
       <b>Research Topic / Query</b><br>
       ↓<br>
-      <a href="./1-1_paper_search_agent/README.md"><img src="./assets/paper_search.svg" width="420" alt="2-1 Citation Network-based Paper Search — open module README"></a><br>
+      <a href="./2-1_paper_search_agent/README.md"><img src="./assets/paper_search.svg" width="420" alt="2-1 Citation Network-based Paper Search — open module README"></a><br>
       ↓<br>
       <b>Retrieved Scientific Papers</b>
     </td>
@@ -96,7 +96,7 @@ Joint research by **KAIST DM Lab**, **KAIST DIS Lab**, and **KISTI** (Korea Inst
 
 | 보고서 장·절 | 모듈 및 실행 문서 | 내용 |
 | --- | --- | --- |
-| 2장 1절 | [Paper Search Agent](./1-1_paper_search_agent/README.md) | 인용 네트워크의 참조·피인용 방향 적응형 탐색 |
+| 2장 1절 | [Paper Search Agent](./2-1_paper_search_agent/README.md) | 인용 네트워크의 참조·피인용 방향 적응형 탐색 |
 | 2장 2·3절 | [Context Compression](./2-2_3_context_compression/README.md) | PISCO 캐시, Additional Memory, QA 및 응답시간 평가 |
 | 3장 1절 | [Latent Scientific Paper Summarization](./3-1_latent_scientific_paper_summarization/README.md) | 문단 단위 잠재 요약, 세부 정보 및 주장·근거 연결 보존 |
 | 3장 2절 | [Citation-Claim Faithfulness](./3-2_citation-claim_faithfulness/README.md) | 근거 문단 검색, LLM과 NLI 결합 판정 |

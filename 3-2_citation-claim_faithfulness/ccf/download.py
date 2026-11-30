@@ -100,8 +100,12 @@ def match_score(reference: dict, title: str, year: Any = None) -> float:
         overlap = len(set(title_tokens) & ref_tokens)
         score = 0.85 * overlap / len(set(title_tokens)) + 0.15 * overlap / len(set(title_tokens) | ref_tokens)
     ref_year, cand_year = str(reference.get("year") or "")[:4], str(year or "")[:4]
-    if ref_year.isdigit() and cand_year.isdigit() and abs(int(ref_year) - int(cand_year)) > 1:
-        score -= 0.15
+    if ref_year.isdigit() and cand_year.isdigit():
+        gap = abs(int(ref_year) - int(cand_year))
+        if gap > 2:
+            return 0.0  # same title, different work (e.g. a 2012 book chapter for a 1997 article)
+        if gap == 2:
+            score -= 0.15  # preprint vs. journal version
     return max(0.0, min(1.0, score))
 
 

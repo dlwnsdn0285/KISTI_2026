@@ -50,7 +50,7 @@ Joint research by **KAIST DM Lab**, **KAIST DIS Lab**, and **KISTI** (Korea Inst
   </tr>
   <tr>
     <td align="center" valign="middle">
-      <img src="./assets/citation_verification.svg" width="420" alt="3-2 Citation-Claim Faithfulness — standalone module README not included">
+      <a href="./3-2_citation-claim_faithfulness/README.md"><img src="./assets/citation_verification.svg" width="420" alt="3-2 Citation-Claim Faithfulness — open module README"></a>
     </td>
     <td align="center" valign="middle">→<br>←</td>
     <td align="center" valign="middle">
@@ -65,7 +65,7 @@ Joint research by **KAIST DM Lab**, **KAIST DIS Lab**, and **KISTI** (Korea Inst
   </tr>
 </table>
 
-> 위 모식도는 보고서의 연구 기술 간 개념적 관계를 나타냅니다. 각 모듈은 독립적인 연구·실험 단위이며, 전체가 하나의 end-to-end 실행 파이프라인으로 통합되어 있음을 의미하지 않습니다. 3장 2절의 인용 검증 모듈은 별도의 폴더 및 README가 현재 리포지토리에 포함되어 있지 않습니다.
+> 위 모식도는 보고서의 연구 기술 간 개념적 관계를 나타냅니다. 각 모듈은 독립적인 연구·실험 단위이며, 전체가 하나의 end-to-end 실행 파이프라인으로 통합되어 있음을 의미하지 않습니다.
 
 ## How the Modules Work Together
 
@@ -99,7 +99,7 @@ Joint research by **KAIST DM Lab**, **KAIST DIS Lab**, and **KISTI** (Korea Inst
 | 2장 1절 | [Paper Search Agent](./1-1_paper_search_agent/README.md) | 인용 네트워크의 참조·피인용 방향 적응형 탐색 |
 | 2장 2·3절 | [Context Compression](./2-2_3_context_compression/README.md) | PISCO 캐시, Additional Memory, QA 및 응답시간 평가 |
 | 3장 1절 | [Latent Scientific Paper Summarization](./3-1_latent_scientific_paper_summarization/README.md) | 문단 단위 잠재 요약, 세부 정보 및 주장·근거 연결 보존 |
-| 3장 2절 | Citation-Claim Faithfulness (별도 모듈 미포함) | 근거 문단 검색, LLM과 NLI 결합 판정 |
+| 3장 2절 | [Citation-Claim Faithfulness](./3-2_citation-claim_faithfulness/README.md) | 근거 문단 검색, LLM과 NLI 결합 판정 |
 | 3장 3절 | [Feedback-then-Refine](./3-3_feedback_then_refine/README.md) | 구조화 피드백, 수정·재인용·삭제 및 반복 재검증 |
 
 ## Reproducibility

@@ -1,0 +1,14 @@
+# Python 3.10+ (tested: Python 3.12, CUDA 12.8)
+torch==2.8.0
+transformers==4.55.2
+sentence-transformers==5.1.0
+openai==1.99.9
+requests==2.32.5
+numpy==2.2.6
+sentencepiece==0.2.1
+protobuf==6.32.0
+pytest
+
+# Local OCR (default --ocr-backend local) is installed separately, following the PaddleOCR guide:
+#   paddlepaddle-gpu==3.3.0 (CUDA build)  +  paddleocr[doc-parser]==3.4.0
+# Not needed with --ocr-backend api.
